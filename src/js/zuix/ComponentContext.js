@@ -339,6 +339,7 @@ ComponentContext.prototype.dispose = function() {
     return;
   }
   this._disposed = true;
+  z$.staticRefresh(this._view, false);
   this._viewObserver.stop();
 
   // only remove style if component's view is a ShadowRoot

@@ -17,7 +17,7 @@ cp -f ./README.md ./dist/
 
 if [ -f "./dist/package.json" ]; then
     echo "Syncing version to dist/package.json -> v${NEW_VERSION}"
-    npm version "${NEW_VERSION}" --no-git-tag-version --prefix ./dist
+    npm version "${NEW_VERSION}" --no-git-tag-version --allow-same-version --prefix ./dist
 else
     echo "Warning: dist/package.json not found."
 fi

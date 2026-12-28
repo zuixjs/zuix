@@ -146,6 +146,75 @@ const supportsPassive = util.hasPassiveEvents();
  * @private
  */
 const _zuix_events_mapping = [];
+// Static components have no ActiveRefresh loop. Only observe their view
+// while an application actually subscribes to refresh transitions.
+const staticViews = new WeakMap();
+const refreshEvent = (path) => path === 'refresh:active' || path === 'refresh:inactive';
+function composedParent(el) {
+  return el.assignedSlot || el.parentElement || (el.parentNode && el.parentNode.host);
+}
+function updateVisibility(el) {
+  const state = staticViews.get(el);
+  if (!state) return;
+  const needed = _zuix_events_mapping.some((e) => e.element === el && refreshEvent(e.path));
+  if (needed === !!state.stop) return;
+  if (!needed) {
+    state.stop();
+    return;
+  }
+  let active;
+  let intersection;
+  let resize;
+  const check = () => {
+    if (state.stop !== stop) return;
+    const rect = el.getBoundingClientRect();
+    const next = el.isConnected && !document.hidden && rect.width > 0 && rect.height > 0 &&
+        (intersection ? intersects : z$.getPosition(el).visible);
+    if (next !== active) {
+      active = next;
+      z$(el).trigger(next ? 'refresh:active' : 'refresh:inactive');
+    }
+  };
+  let intersects;
+  const refresh = () => {
+    if (!intersection || intersects != null) check();
+  };
+  const stop = () => {
+    if (intersection) intersection.disconnect();
+    if (resize) resize.disconnect();
+    document.removeEventListener('visibilitychange', refresh);
+    window.removeEventListener('scroll', refresh, true);
+    window.removeEventListener('resize', refresh);
+    state.stop = null;
+  };
+  state.stop = stop;
+  document.addEventListener('visibilitychange', refresh);
+  if (typeof IntersectionObserver !== 'undefined') {
+    intersection = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      intersects = entry.isIntersecting && entry.intersectionRatio > 0;
+      check();
+    }, {threshold: [0, Number.EPSILON]});
+    intersection.observe(el);
+  } else {
+    window.addEventListener('scroll', refresh, true);
+    window.addEventListener('resize', refresh);
+    Promise.resolve().then(refresh);
+  }
+  // An intersecting zero-area target can already have a ratio of one.
+  if (typeof ResizeObserver !== 'undefined') {
+    resize = new ResizeObserver(refresh);
+    resize.observe(el);
+  }
+}
+ZxQueryStatic.staticRefresh = function(el, enabled) {
+  const state = staticViews.get(el);
+  if (state && state.stop) state.stop();
+  if (enabled) {
+    staticViews.set(el, {});
+    updateVisibility(el);
+  } else staticViews.delete(el);
+};
 function routeEvent(e) {
   triggerEventHandlers(this, e.type, e);
 }
@@ -161,6 +230,7 @@ function addEventHandler(el, path, handler, options) {
   if (!found) {
     _zuix_events_mapping.push({element: el, path, handler, options});
     el.addEventListener(path, routeEvent, options);
+    if (refreshEvent(path)) updateVisibility(el);
   }
 }
 function removeEventHandler(el, path, handler) {
@@ -174,6 +244,7 @@ function removeEventHandler(el, path, handler) {
   });
   if (index !== -1) {
     _zuix_events_mapping.splice(index, 1);
+    if (refreshEvent(path)) updateVisibility(el);
   }
   // unregister event handler since it was the last one
   if (left === 0) {
@@ -1156,9 +1227,9 @@ ZxQueryStatic.getPosition = function(el, tolerance) {
     const style = getComputedStyle(el);
     return (el.scrollHeight >= el.clientHeight || el.scrollWidth >= el.clientWidth) &&
     (!/^(visible|hidden)/.test(style.overflowY || 'visible') || !/^(visible|hidden)/.test(style.overflowX || 'visible')) ?
-        el : (getScrollParent(el.parentElement) || document.body);
+        el : (getScrollParent(composedParent(el)) || document.body);
   };
-  const scrollable = getScrollParent(el.parentNode);
+  const scrollable = getScrollParent(composedParent(el));
   if (scrollable != null) {
     let r1 = scrollable.getBoundingClientRect();
     if (scrollable === document.body) {
@@ -1186,11 +1257,11 @@ ZxQueryStatic.getPosition = function(el, tolerance) {
       if (scrollable !== document.body) {
         visible = visible && z$(scrollable).position().visible;
       }
-      let parentNode = el.parentNode;
+      let parentNode = composedParent(el);
       while (parentNode && parentNode instanceof Element && visible) {
         const parentStyle = getComputedStyle(parentNode);
         visible = visible && parentStyle.display !== 'none' && parentStyle.visibility !== 'hidden';
-        parentNode = parentNode.parentNode;
+        parentNode = composedParent(parentNode);
       }
     }
     position.visible = visible;

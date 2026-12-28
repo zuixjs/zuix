@@ -1,13 +1,13 @@
 {
   "name": "zuix",
-  "version": "1.2.7",
+  "version": "1.2.8",
   "description": "zUIx is a JavaScript library for creating component-based websites and applications.",
   "main": "dist/js/zuix.min.js",
   "typings": "dist/ts/zuix.d.ts",
   "module": "dist/js/zuix.module.js",
   "scripts": {
     "info": "echo 'zUIx.js, friendly component-based web development.'",
-    "test": "echo \"Error: not implemented\" && exit 1",
+    "test": "node --test test/*.test.cjs",
     "build": "echo '=> running build' && node build",
     "docs": "jsdoc -c jsdoc.conf.json -t ./build/jsdoc/templates/markdown -a public",
     "version": "./build/version.sh",

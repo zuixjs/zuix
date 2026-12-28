@@ -25,6 +25,10 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+      - name: Check release tag and run regression tests
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+          npm test
       - name: Build and run post-build tasks
         run: npm run build
       - name: Publish to NPM from /dist folder
@@ -46,4 +50,4 @@ jobs:
         with:
           commit_message: "docs: auto-update API and JS files for ${{ github.ref_name }}"
           branch: master
-          push_options: --force
+          file_pattern: 'docs/ dist/'

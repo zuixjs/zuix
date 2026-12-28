@@ -1289,6 +1289,7 @@ function initController(ctrl) {
     });
   } else if (ctx._error == null) {
     ctx.handlers.refresh.call($view.get(), $view, $view);
+    z$.staticRefresh($view.get(), true);
     contextReady();
   }
 
