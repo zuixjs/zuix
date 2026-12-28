@@ -1,5 +1,19 @@
 # zuix.js roadmap
 
+## 1.2.9: conditional visibility
+
+The new `@show-if` handler complements `@hide-if` and preserves layout space.
+
+## 1.3.0 candidate: branchless @if
+
+In a generated Breakout widget, both full-size end screens used `@if="gameOver()"` or
+`@if="victory()"` without branches. Both stayed visible at score zero and intercepted
+Start and canvas input. In 1.2.8, `@if` selects `@then` or `@else`. It does not hide the element.
+
+- Consider a branchless `@if` as shorthand only after checking existing components for side effects and conflicts. Keep either branch sufficient to retain current behavior. Decide how to diagnose conflicting visibility directives.
+- Test both initial states, transitions, keyboard and pointer input, hidden ancestors, closed shadow roots and restart. Verify existing branch handlers still run exactly once per intended change.
+- Until supported clients agree, HomeGenie can rewrite simple standalone predicates to `@hide-if="!(condition)"`. Keep ambiguous markup unchanged. Retire that workaround only when older runtimes no longer need it.
+
 ## Visibility events for static views
 
 **Proposal.** A controller that subscribes to `refresh:active` or `refresh:inactive` on its own view should receive visibility notifications even when the template contains no active attributes or refresh script.

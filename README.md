@@ -80,6 +80,13 @@ const myComponent = zuix.load('path/to/my-component', {
 });
 ```
 
+## Conditional visibility
+
+Use `@show-if="victory()"` to show an element while the expression is truthy.
+Use `@hide-if="playing()"` for the inverse. Both change CSS visibility and
+preserve layout space. Use only one visibility directive per element.
+Use `@if` with `@then` or `@else` to run conditional actions.
+
 ## Visibility events
 
 Subscribe on the component view to start and pause work as it enters and leaves the viewport.

@@ -272,6 +272,13 @@ function Zuix() {
         }
         refreshCallback(lastResult); // default 100ms delay
       },
+      'show-if': function($view, $el, lastResult, refreshCallback) {
+        const visible = Boolean(_t.runScriptlet($el.attr('@show-if'), $el, $view));
+        if (visible !== lastResult) {
+          $el.css({visibility: visible ? 'visible' : 'hidden'});
+        }
+        refreshCallback(visible);
+      },
       'if': function($view, $el, lastResult, refreshCallback) {
         const code = $el.attr('@if');
         const result = _t.runScriptlet(code, $el, $view);
