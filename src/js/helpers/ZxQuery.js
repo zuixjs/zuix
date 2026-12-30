@@ -649,6 +649,22 @@ ZxQuery.prototype.hasClass = function(className) {
   return z$.hasClass(this._selection[0], className);
 };
 /**
+ * Toggles each distinct class on every selected element.
+ * @param {string} className Class names separated by whitespace, commas or pipes.
+ * @param {boolean} [force] True adds, false removes. Omit to invert each state.
+ * @return {ZxQuery} The current selection.
+ */
+ZxQuery.prototype.toggleClass = function(className, force) {
+  const classes = new Set(className.split(/[\s|,]+/).filter(Boolean));
+  this.each((i, el) => {
+    classes.forEach((name) => {
+      if (force === undefined) el.classList.toggle(name);
+      else el.classList.toggle(name, force);
+    });
+  });
+  return this;
+};
+/**
  * Removes the given CSS class from all elements in the ZxQuery object.
  *
  * @param {string} className The CSS class name.
@@ -675,6 +691,27 @@ ZxQuery.prototype.html = function(htmlText) {
   }
   this.each((k, el) => el.innerHTML !== htmlText ? el.innerHTML = htmlText : null);
   return this;
+};
+/**
+ * Reads the first element's text, or sets literal text on every selected element.
+ * Null and undefined read the current value. Use an empty string to clear it.
+ * An empty selection returns undefined on read and supports chained writes.
+ *
+ * @param {string|number|boolean|null|undefined} [value] Plain text to display.
+ * @return {ZxQuery|string|undefined}
+ */
+ZxQuery.prototype.text = function(value) {
+  if (util.isNoU(value)) {
+    const first = this._selection[0];
+    return first ? first.textContent : undefined;
+  }
+  const text = String(value);
+  return this.each((k, el) => {
+    // Replace nested markup even when its visible text already matches.
+    if (el.firstElementChild || el.textContent !== text) {
+      el.textContent = text;
+    }
+  });
 };
 /**
  * Gets the `checked` attribute of the first element in the ZxQuery object,

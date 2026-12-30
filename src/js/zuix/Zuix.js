@@ -35,6 +35,7 @@ const util =
     require('../helpers/Util');
 const z$ =
     require('../helpers/ZxQuery');
+const scriptletRunner = require('./ScriptletRunner');
 const TaskQueue =
     require('../helpers/TaskQueue');
 const ObjectObserver =
@@ -85,11 +86,12 @@ require('./ComponentCache');
  */
 
 /**
- * Callback function triggered if an error occurs when loading a component.
+ * Callback for component errors, including synchronous scriptlet failures.
  *
  * @callback ContextErrorCallback
  * @param {Object} error
  * @param {ComponentContext} ctx The component context object (same as `this`).
+ * @param {Object} [detail] For scriptlets, the componentId, contextId, element, attribute, expression and original error.
  * @this {ComponentContext}
  */
 
@@ -241,22 +243,22 @@ function Zuix() {
         const parts = code.split(' as ');
         code = parts[0];
         const resultAs = parts[1] || 'result';
-        const result = _t.runScriptlet(code, $el, $view);
+        const result = _t.runScriptlet(code, $el, $view, undefined, '@get');
         if (result !== lastResult) {
           code = 'const ' + resultAs + ' = args; ' + $el.attr('@set');
-          _t.runScriptlet(code, $el, $view, result);
+          _t.runScriptlet(code, $el, $view, result, '@set');
           lastResult = result;
         }
         refreshCallback(lastResult);
       },
       'set': function($view, $el, lastResult, refreshCallback) {
         if ($el.attr('@get')) return;
-        _t.runScriptlet($el.attr('@set'), $el, $view);
+        _t.runScriptlet($el.attr('@set'), $el, $view, undefined, '@set');
         refreshCallback(lastResult);
       },
       'disable-if': function($view, $el, lastResult, refreshCallback) {
         const code = $el.attr('@disable-if');
-        const result = _t.runScriptlet(code, $el, $view);
+        const result = _t.runScriptlet(code, $el, $view, undefined, '@disable-if');
         if (result !== lastResult) {
           $el.attr({disabled: result ? '' : null});
           lastResult = result;
@@ -265,7 +267,7 @@ function Zuix() {
       },
       'hide-if': function($view, $el, lastResult, refreshCallback) {
         const code = $el.attr('@hide-if');
-        const result = _t.runScriptlet(code, $el, $view);
+        const result = _t.runScriptlet(code, $el, $view, undefined, '@hide-if');
         if (result !== lastResult) {
           result ? $el.css({visibility: 'hidden'}) : $el.css({visibility: 'visible'});
           lastResult = result;
@@ -273,7 +275,7 @@ function Zuix() {
         refreshCallback(lastResult); // default 100ms delay
       },
       'show-if': function($view, $el, lastResult, refreshCallback) {
-        const visible = Boolean(_t.runScriptlet($el.attr('@show-if'), $el, $view));
+        const visible = Boolean(_t.runScriptlet($el.attr('@show-if'), $el, $view, undefined, '@show-if'));
         if (visible !== lastResult) {
           $el.css({visibility: visible ? 'visible' : 'hidden'});
         }
@@ -281,12 +283,12 @@ function Zuix() {
       },
       'if': function($view, $el, lastResult, refreshCallback) {
         const code = $el.attr('@if');
-        const result = _t.runScriptlet(code, $el, $view);
+        const result = _t.runScriptlet(code, $el, $view, undefined, '@if');
         if (result !== lastResult) {
           if (result) {
-            _t.runScriptlet($el.attr('@then'), $el, $view);
+            _t.runScriptlet($el.attr('@then'), $el, $view, undefined, '@then');
           } else {
-            _t.runScriptlet($el.attr('@else'), $el, $view);
+            _t.runScriptlet($el.attr('@else'), $el, $view, undefined, '@else');
           }
           lastResult = result;
         }
@@ -1056,7 +1058,8 @@ function initController(ctrl) {
             scriptlet = `(event, args) => \{ ${attribute.nodeValue} \}`;
           }
           const eventName = attr.substring(1, attr.length - 1);
-          const handler = zuix.runScriptlet(scriptlet, $el, $view, null);
+          const handler = zuix.runScriptlet(scriptlet, $el, $view, null, attr);
+          if (typeof handler !== 'function') return;
           if ($el === $view) {
             ctx.on(eventName, handler);
           } else {
@@ -1170,7 +1173,7 @@ function initController(ctrl) {
           code += 'function refresh() {}; ';
           code += 'function ready() { return true; }; ';
         }
-        code += 'function runScriptlet($el, s, args) { let result; try { result = eval("const $this = $el; const _this = zuix.context(this); " + s) } catch (e) { if (!$el._lastError || $el._lastError.toString() !== e.toString()) { context._error = e; console.error(\'SCRIPTLET ERROR\', e, \'\\n\', context, this, \'\\n\', s); if (context.error) context.error(e); } $el._lastError = e; }; return result };';
+        code += 'function runScriptlet($el, s, args) { return eval("const $this = $el; const _this = zuix.context(this); " + s); }';
 
         // add custom "jscript" code / collects "using" components
         const usingComponents = []; let userCode = '';
@@ -1229,6 +1232,7 @@ function initController(ctrl) {
         util.catchContextError(ctx, () => {
           refreshHandler = ctx._refreshHandler = Function(scriptHeader + ';' + scriptFooter)
               .call({$el, ctx, args: null});
+          refreshHandler.runScriptlet = scriptletRunner(ctx, refreshHandler.runScriptlet);
           // expose public methods if declared
           if (refreshHandler.expose) {
             Object.assign(ctx, refreshHandler.expose);
@@ -1978,12 +1982,13 @@ Zuix.prototype.resolveImplicitLoad = (element) => {
  * @param {ZxQuery} $el Target ZxQuery-wrapped element
  * @param {ZxQuery} $view Component's view (ZxQuery)
  * @param {object|undefined} [data] Custom data
+ * @param {string} [attribute] Originating attribute for error reporting
  * @return {object|undefined}
  */
-Zuix.prototype.runScriptlet = (scriptCode, $el, $view, data) => {
+Zuix.prototype.runScriptlet = (scriptCode, $el, $view, data, attribute) => {
   const ctx = zuix.context($view);
   if (ctx && ctx._refreshHandler && $el.get().isConnected) {
-    return ctx._refreshHandler.runScriptlet.call($el.get(), $el, scriptCode, data);
+    return ctx._refreshHandler.runScriptlet.call($el.get(), $el, scriptCode, data, attribute);
   }
 };
 

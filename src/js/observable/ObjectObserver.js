@@ -95,15 +95,16 @@ ObjectObserver.prototype.observable = function(obj) {
     const handler = {
       /** @type ObjectObserver */
       context: null,
-      get: function(target, key) {
+      get: function(target, key, receiver) {
+        // Symbols implement native protocols such as iteration, outside string model paths.
+        if (typeof key === 'symbol') {
+          return Reflect.get(target, key, receiver);
+        }
         if (key === 'toJSON') {
           return () => target;
         }
         if (key === 'observableTarget') {
           return target;
-        }
-        if (key.toString() === 'Symbol(Symbol.toStringTag)') {
-          return;
         }
         let value;
         try {
@@ -140,7 +141,10 @@ ObjectObserver.prototype.observable = function(obj) {
         });
         return value;
       },
-      set: function(target, key, value) {
+      set: function(target, key, value, receiver) {
+        if (typeof key === 'symbol') {
+          return Reflect.set(target, key, value, receiver);
+        }
         const old = JSON.parse(JSON.stringify(target));
         const oldValue = target[key];
         if (typeof oldValue === 'object') {
@@ -163,6 +167,9 @@ ObjectObserver.prototype.observable = function(obj) {
         return true;
       },
       deleteProperty: function(target, property) {
+        if (typeof property === 'symbol') {
+          return Reflect.deleteProperty(target, property);
+        }
         const value = target[property];
         if (typeof value === 'object') {
           deleteObservable(this.context.observable(value));

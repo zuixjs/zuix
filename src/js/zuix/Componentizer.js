@@ -332,7 +332,7 @@ function loadInline(element, opts) {
   /** @type {ContextOptions} */
   let options = v.attr(_optionAttributes.zOptions);
   if (options) {
-    options = parseOptions(element, options);
+    options = parseOptions(element, options, _optionAttributes.zOptions);
     // copy passed options
     options = util.cloneObject(options) || {};
   } else if (v.get().__zuix_loadOptions != null) {
@@ -435,7 +435,7 @@ function loadInline(element, opts) {
               scriptlet = `(${attribute.nodeValue})`;
             }
             try {
-              val = zuix.runScriptlet(scriptlet, v, parentContext.$, null);
+              val = zuix.runScriptlet(scriptlet, v, parentContext.$, null, attr);
             } catch (e) {
               _log.warn(attr, attribute.nodeValue, e);
             }
@@ -488,22 +488,22 @@ function loadInline(element, opts) {
 
   const on = v.attr(_optionAttributes.zOn);
   if (on) {
-    options.on = parseOptions(element, on);
+    options.on = parseOptions(element, on, _optionAttributes.zOn);
   }
 
   const css = v.attr(_optionAttributes.zCss);
   if (css) {
-    options.css = parseOptions(element, css);
+    options.css = parseOptions(element, css, _optionAttributes.zCss);
   }
 
   const behavior = v.attr(_optionAttributes.zBehavior);
   if (behavior) {
-    options.behavior = parseOptions(element, behavior);
+    options.behavior = parseOptions(element, behavior, _optionAttributes.zBehavior);
   }
 
   const model = v.attr(_optionAttributes.zModel);
   if (model) {
-    options.model = parseOptions(element, model);
+    options.model = parseOptions(element, model, _optionAttributes.zModel);
   }
 
   const using = v.attr(_optionAttributes.zUsing);
@@ -551,7 +551,7 @@ function resolvePath(path) {
 }
 
 /** @private */
-function parseOptions(element, attributeValue) {
+function parseOptions(element, attributeValue, attribute) {
   if (typeof attributeValue === 'string') {
     const parentComponent = z$(element).parent(util.dom.queryAttribute(_optionAttributes.zLoad));
     if (parentComponent.get()) {
@@ -559,7 +559,7 @@ function parseOptions(element, attributeValue) {
       const context = zuix.context(parentComponent);
       try {
         return context._refreshHandler
-            .runScriptlet(element, `[${attributeValue}][0]`);
+            .runScriptlet(element, `[${attributeValue}][0]`, undefined, attribute);
       } catch (e) { }
     }
     if (attributeValue.trim().startsWith('{') && attributeValue.trim().endsWith('}')) {
@@ -573,7 +573,7 @@ function parseOptions(element, attributeValue) {
 
 /** @private */
 function applyOptions(element, options) {
-  options = parseOptions(element, options);
+  options = parseOptions(element, options, _optionAttributes.zOptions);
   // TODO: should check if options object is valid
   if (element && options) {
     if (options.componentId) {
