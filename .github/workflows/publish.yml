@@ -3,51 +3,128 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Regenerate docs and dist for an existing tag (e.g. v1.2.11). Never publishes to npm.'
+        required: true
+        type: string
 
 permissions:
-  id-token: write
-  contents: write
+  contents: read
+
+concurrency:
+  group: zuix-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
-  release:
+  prepare:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Validate release tag
+        id: version
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Expected a version tag such as v1.2.11"
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-      
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+          ref: ${{ github.event_name == 'push' && github.sha || format('refs/tags/{0}', steps.version.outputs.tag) }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Check package version and run regression tests
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          test "$TAG" = "v$(node -p "require('./package.json').version")"
+          npm ci
+          npm test
+
+      - name: Build distribution and generate API docs
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          npm run build
+          test "$TAG" = "v$(node -p "require('./dist/package.json').version")"
+          npm run docs
+          test -s docs/api/md/zuix/Zuix.md
+          test -s dist/js/zuix.min.js
+          mkdir -p docs/js
+          cp -R dist/js/. docs/js/
+
+      - name: Share generated files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-files
+          path: |
+            docs/api/md/
+            docs/js/
+            dist/
+            !dist/.npmrc
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org/'
-
-      - name: Install dependencies
-        run: npm ci
-      - name: Check release tag and run regression tests
-        run: |
-          test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
-          npm test
-      - name: Build and run post-build tasks
-        run: npm run build
-      - name: Publish to NPM from /dist folder
-        run: |
-          echo "registry=https://registry.npmjs.org/" > .npmrc
-          npm publish --provenance
-        working-directory: ./dist
-
-      - name: Generate API docs
-        run: npm run docs
-
-      - name: Copy distribution files to /docs folder
-        run: |
-          mkdir -p ./docs/js
-          cp -rfv ./dist/js/* ./docs/js/
-
-      - name: Commit and push documentation changes
-        uses: stefanzweifel/git-auto-commit-action@v5
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          commit_message: "docs: auto-update API and JS files for ${{ github.ref_name }}"
-          branch: master
-          file_pattern: 'docs/ dist/'
+          name: release-files
+          path: publish
+      - name: Publish zuix-dist
+        working-directory: publish/dist
+        run: npm publish --provenance
+
+  documentation:
+    needs: [prepare, release]
+    if: >-
+      !cancelled() && needs.prepare.result == 'success' &&
+      (github.event_name == 'workflow_dispatch' || needs.release.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-files
+      - name: Create or update documentation pull request
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
+        with:
+          base: master
+          branch: docs/${{ needs.prepare.outputs.tag }}
+          title: 'Update API docs and distribution for ${{ needs.prepare.outputs.tag }}'
+          commit-message: 'docs: update API and distribution for ${{ needs.prepare.outputs.tag }}'
+          body: 'Generated from ${{ needs.prepare.outputs.tag }} by [this workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).'
+          add-paths: |
+            docs/api/md/
+            docs/js/
+            dist/
+            :(exclude)dist/.npmrc
