@@ -146,7 +146,7 @@ otherwise.
 <!--
 
 *Source:*
-[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 415](../../zuix/ComponentContext.js#L415)
+[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 416](../../zuix/ComponentContext.js#L416)
 
 -->
 
@@ -168,7 +168,7 @@ Gets/Sets the component's controller handler.
 <!--
 
 *Source:*
-[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 797](../../zuix/ComponentContext.js#L797)
+[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 798](../../zuix/ComponentContext.js#L798)
 
 -->
 
@@ -205,7 +205,7 @@ disposal of allocated objects and events.
 <!--
 
 *Source:*
-[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 599](../../zuix/ComponentContext.js#L599)
+[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 600](../../zuix/ComponentContext.js#L600)
 
 -->
 
@@ -247,7 +247,7 @@ Gets the CSS identifier of this component's style.
 <!--
 
 *Source:*
-[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 1156](../../zuix/ComponentContext.js#L1156)
+[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 1157](../../zuix/ComponentContext.js#L1157)
 
 -->
 
@@ -274,7 +274,7 @@ changes.
 <!--
 
 *Source:*
-[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 764](../../zuix/ComponentContext.js#L764)
+[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 765](../../zuix/ComponentContext.js#L765)
 
 -->
 
@@ -341,7 +341,7 @@ is present on a field, data can be inherited from parent component.
 <!--
 
 *Source:*
-[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 1090](../../zuix/ComponentContext.js#L1090)
+[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 1091](../../zuix/ComponentContext.js#L1091)
 
 -->
 
@@ -365,7 +365,7 @@ Listens for a component event.
 <!--
 
 *Source:*
-[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 842](../../zuix/ComponentContext.js#L842)
+[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 843](../../zuix/ComponentContext.js#L843)
 
 -->
 
@@ -388,7 +388,7 @@ Gets/Sets the component's options.
 <!--
 
 *Source:*
-[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 813](../../zuix/ComponentContext.js#L813)
+[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 814](../../zuix/ComponentContext.js#L814)
 
 -->
 
@@ -415,7 +415,7 @@ element is returned.
 <!--
 
 *Source:*
-[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 662](../../zuix/ComponentContext.js#L662)
+[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 663](../../zuix/ComponentContext.js#L663)
 
 -->
 
@@ -447,7 +447,7 @@ argument is passed, the *ComponentContext* itself otherwise.
 <!--
 
 *Source:*
-[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 435](../../zuix/ComponentContext.js#L435)
+[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 436](../../zuix/ComponentContext.js#L436)
 
 -->
 
@@ -464,7 +464,7 @@ and that are declared in the component's view.
 <!--
 
 *Source:*
-[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 1049](../../zuix/ComponentContext.js#L1049)
+[zuix/ComponentContext.js](../../zuix/ComponentContext.js), [line 1050](../../zuix/ComponentContext.js#L1050)
 
 -->
 
@@ -687,24 +687,25 @@ Function called when the data model of the component is updated
  &dash; undefined
 
 <a name="ContextErrorCallback"></a>
-#### ContextErrorCallback(error, ctx)
+#### ContextErrorCallback(error, ctx, detail)
 
-Callback function triggered if an error occurs when loading a component.
+Callback for component errors, including synchronous scriptlet failures.
 
 ##### This
 - {<a href="../../zuix/ComponentContext">ComponentContext</a>}
 
 ##### Parameters
 
-|Name|Type|Description|
-|----|----|-----------|
-|`error`|*Object*||
-|`ctx`|*[ComponentContext](../../zuix/ComponentContext)*|The component context object (same as `this`).|
+|Name|Type|Argument|Description|
+|----|----|--------|-----------|
+|`error`|*Object*|  ||
+|`ctx`|*[ComponentContext](../../zuix/ComponentContext)*|  |The component context object (same as `this`).|
+|`detail`|*Object*|*optional*  |For scriptlets, the componentId, contextId, element, attribute, expression and original error.|
 
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 87](../../zuix/Zuix.js#L87)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 88](../../zuix/Zuix.js#L88)
 
 -->
 
@@ -725,7 +726,7 @@ Callback function triggered when a component is created, after all of its depend
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 96](../../zuix/Zuix.js#L96)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 98](../../zuix/Zuix.js#L98)
 
 -->
 
@@ -764,7 +765,7 @@ of the component's host element.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 59](../../zuix/Zuix.js#L59)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 60](../../zuix/Zuix.js#L60)
 
 -->
 
@@ -785,7 +786,7 @@ Callback function triggered when a component has been successfully loaded.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 105](../../zuix/Zuix.js#L105)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 107](../../zuix/Zuix.js#L107)
 
 -->
 
@@ -983,7 +984,7 @@ Callback in response to a `zuix.using` request.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 113](../../zuix/Zuix.js#L113)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 115](../../zuix/Zuix.js#L115)
 
 -->
 

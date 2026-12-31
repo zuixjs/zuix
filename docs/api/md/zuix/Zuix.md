@@ -80,7 +80,7 @@ Allocates a new instance of *zuix.js*, JavaScript library for
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 191](../../zuix/Zuix.js#L191)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 193](../../zuix/Zuix.js#L193)
 
 -->
 
@@ -114,7 +114,7 @@ Active-Refresh factory method.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1852](../../zuix/Zuix.js#L1852)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1865](../../zuix/Zuix.js#L1865)
 
 -->
 
@@ -138,7 +138,7 @@ Gets/Sets the application's data bundle (all components and scripts used in the 
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1862](../../zuix/Zuix.js#L1862)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1875](../../zuix/Zuix.js#L1875)
 
 -->
 
@@ -164,7 +164,7 @@ by passing a boolean value as argument.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1795](../../zuix/Zuix.js#L1795)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1808](../../zuix/Zuix.js#L1808)
 
 -->
 
@@ -199,7 +199,7 @@ The `contextId` is the one specified in the `ContextOptions` object or by using 
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1535](../../zuix/Zuix.js#L1535)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1548](../../zuix/Zuix.js#L1548)
 
 -->
 
@@ -240,7 +240,7 @@ has been loaded.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1501](../../zuix/Zuix.js#L1501)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1514](../../zuix/Zuix.js#L1514)
 
 -->
 
@@ -268,7 +268,7 @@ Dumps content of the components cache. Mainly for debugging purpose.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1921](../../zuix/Zuix.js#L1921)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1946](../../zuix/Zuix.js#L1946)
 
 -->
 
@@ -284,7 +284,7 @@ Dumps allocated component's contexts. Mainly for debugging purpose.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1926](../../zuix/Zuix.js#L1926)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1951](../../zuix/Zuix.js#L1951)
 
 -->
 
@@ -311,7 +311,7 @@ disposal of allocated objects and events.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1356](../../zuix/Zuix.js#L1356)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1369](../../zuix/Zuix.js#L1369)
 
 -->
 
@@ -334,6 +334,28 @@ container.html('Hello World!');
 </script>
 ```
 
+<a name="getCachedComponent"></a>
+#### getCachedComponent(componentId) &rarr; {[ComponentCache](#ComponentCache)|null}
+
+Gets a component from the components cache.
+
+##### Parameters
+
+|Name|Type|Description|
+|----|----|-----------|
+|`componentId`|*Object*||
+
+<!--
+
+*Source:*
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1941](../../zuix/Zuix.js#L1941)
+
+-->
+
+##### Returns
+
+*[ComponentCache](#ComponentCache)* \| *null*
+
 <a name="getResourcePath"></a>
 #### getResourcePath(path) &rarr; {string}
 
@@ -348,7 +370,7 @@ Gets the path of a loadable resource.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1833](../../zuix/Zuix.js#L1833)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1846](../../zuix/Zuix.js#L1846)
 
 -->
 
@@ -374,7 +396,7 @@ Pass null as `eventHandler` to unset a previously set callback.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1621](../../zuix/Zuix.js#L1621)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1634](../../zuix/Zuix.js#L1634)
 
 -->
 
@@ -461,7 +483,7 @@ Enables/Disables lazy-loading or gets the current setting.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1768](../../zuix/Zuix.js#L1768)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1781](../../zuix/Zuix.js#L1781)
 
 -->
 
@@ -487,7 +509,7 @@ attribute used to load components from HTML.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1406](../../zuix/Zuix.js#L1406)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1419](../../zuix/Zuix.js#L1419)
 
 -->
 
@@ -553,7 +575,7 @@ unloaded and replaced by the new one.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1478](../../zuix/Zuix.js#L1478)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1491](../../zuix/Zuix.js#L1491)
 
 -->
 
@@ -621,7 +643,7 @@ the browser's built-in [Proxy](https://developer.mozilla.org/en-US/docs/Web/Java
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1841](../../zuix/Zuix.js#L1841)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1854](../../zuix/Zuix.js#L1854)
 
 -->
 
@@ -630,8 +652,30 @@ the browser's built-in [Proxy](https://developer.mozilla.org/en-US/docs/Web/Java
 *[ObservableObject](../../observable/ObservableObject)*
  &dash; The observable object.
 
+<a name="removeCachedComponent"></a>
+#### removeCachedComponent(componentId) &rarr; {[ComponentCache](#ComponentCache)|null}
+
+Removes a component from the components cache.
+
+##### Parameters
+
+|Name|Type|Description|
+|----|----|-----------|
+|`componentId`|||
+
+<!--
+
+*Source:*
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1935](../../zuix/Zuix.js#L1935)
+
+-->
+
+##### Returns
+
+*[ComponentCache](#ComponentCache)* \| *null*
+
 <a name="runScriptlet"></a>
-#### runScriptlet(scriptCode, $el, $view, data) &rarr; {object|undefined}
+#### runScriptlet(scriptCode, $el, $view, data, attribute) &rarr; {object|undefined}
 
 Runs a script in the scripting context of the given view element.
 
@@ -643,11 +687,12 @@ Runs a script in the scripting context of the given view element.
 |`$el`|*[ZxQuery](../../helpers/ZxQuery)*|  |Target ZxQuery-wrapped element|
 |`$view`|*[ZxQuery](../../helpers/ZxQuery)*|  |Component's view (ZxQuery)|
 |`data`|*object* \| *undefined*|*optional*  |Custom data|
+|`attribute`|*string*|*optional*  |Originating attribute for error reporting|
 
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1962](../../zuix/Zuix.js#L1962)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1988](../../zuix/Zuix.js#L1988)
 
 -->
 
@@ -663,7 +708,7 @@ Sets components cache.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1916](../../zuix/Zuix.js#L1916)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1929](../../zuix/Zuix.js#L1929)
 
 -->
 
@@ -686,7 +731,7 @@ Gets/Sets a global store entry.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1821](../../zuix/Zuix.js#L1821)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1834](../../zuix/Zuix.js#L1834)
 
 -->
 
@@ -719,7 +764,7 @@ Triggers the event specified by `eventPath`.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1546](../../zuix/Zuix.js#L1546)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1559](../../zuix/Zuix.js#L1559)
 
 -->
 
@@ -742,7 +787,7 @@ Unloads the given component context(s) releasing all allocated resources.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1420](../../zuix/Zuix.js#L1420)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1433](../../zuix/Zuix.js#L1433)
 
 -->
 
@@ -776,7 +821,7 @@ included in the application bundle.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 1643](../../zuix/Zuix.js#L1643)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 1656](../../zuix/Zuix.js#L1656)
 
 -->
 
@@ -1007,24 +1052,25 @@ Function called when the data model of the component is updated
  &dash; undefined
 
 <a name="ContextErrorCallback"></a>
-#### ContextErrorCallback(error, ctx)
+#### ContextErrorCallback(error, ctx, detail)
 
-Callback function triggered if an error occurs when loading a component.
+Callback for component errors, including synchronous scriptlet failures.
 
 ##### This
 - {<a href="../../zuix/ComponentContext">ComponentContext</a>}
 
 ##### Parameters
 
-|Name|Type|Description|
-|----|----|-----------|
-|`error`|*Object*||
-|`ctx`|*[ComponentContext](../../zuix/ComponentContext)*|The component context object (same as `this`).|
+|Name|Type|Argument|Description|
+|----|----|--------|-----------|
+|`error`|*Object*|  ||
+|`ctx`|*[ComponentContext](../../zuix/ComponentContext)*|  |The component context object (same as `this`).|
+|`detail`|*Object*|*optional*  |For scriptlets, the componentId, contextId, element, attribute, expression and original error.|
 
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 87](../../zuix/Zuix.js#L87)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 88](../../zuix/Zuix.js#L88)
 
 -->
 
@@ -1045,7 +1091,7 @@ Callback function triggered when a component is created, after all of its depend
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 96](../../zuix/Zuix.js#L96)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 98](../../zuix/Zuix.js#L98)
 
 -->
 
@@ -1084,7 +1130,7 @@ of the component's host element.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 59](../../zuix/Zuix.js#L59)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 60](../../zuix/Zuix.js#L60)
 
 -->
 
@@ -1105,7 +1151,7 @@ Callback function triggered when a component has been successfully loaded.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 105](../../zuix/Zuix.js#L105)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 107](../../zuix/Zuix.js#L107)
 
 -->
 
@@ -1303,7 +1349,7 @@ Callback in response to a `zuix.using` request.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 113](../../zuix/Zuix.js#L113)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 115](../../zuix/Zuix.js#L115)
 
 -->
 
