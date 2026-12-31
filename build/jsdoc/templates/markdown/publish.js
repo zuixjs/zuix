@@ -4,7 +4,6 @@
 var template = require('jsdoc/template');
 var fs = require('jsdoc/fs');
 var path = require('jsdoc/path');
-var taffy = require('taffydb').taffy;
 var logger = require('jsdoc/util/logger');
 var helper = require('./templateHelper');
 var htmlsafe = helper.htmlsafe;
@@ -125,7 +124,6 @@ function generate(title, docs, filename, resolveLinks) {
   markdown = markdown.replace(/\n\n\n+/g, '\n\n');
   const relativePath = docs[0].meta.path.replace(path.resolve(configOptions._[0]), '.');
   let outputFile = path.resolve(configOptions.destination, relativePath);
-  mkPath(outputFile);
   outputFile = path.resolve(outputFile, '..', filename);
 
   if (resolveLinks) {
@@ -202,6 +200,7 @@ main table code {
 
 ` + markdown;
   if (outputFile.indexOf('#') === -1) {
+    mkPath(path.dirname(outputFile));
     fs.writeFileSync(outputFile, markdown, 'utf8');
   }
 }
@@ -322,7 +321,7 @@ exports.publish = function(taffyData, opts, tutorials) {
 
     let p = path.resolve('.');
     if (doclet.meta && doclet.meta.path) {
-      p = '.' + doclet.meta.path.replace(p, '');
+      p = '.' + doclet.meta.path.replace(p, '').split(path.sep).join('/');
       if (p.startsWith(configOptions._[0])) {
         p = p.substr(configOptions._[0].length);
       }
@@ -330,7 +329,7 @@ exports.publish = function(taffyData, opts, tutorials) {
 
     const link = helper.createLink(doclet, configOptions);
 
-    helper.registerLink(doclet.longname, path.join(p, link.url));
+    helper.registerLink(doclet.longname, path.join(p, link.url).split(path.sep).join('/'));
 
     // add a shortened version of the full path
     let docletPath;
@@ -415,41 +414,33 @@ exports.publish = function(taffyData, opts, tutorials) {
   const files = find({kind: 'file'});
   const packages = find({kind: 'package'});
 
-  // set up the lists that we'll use to generate pages
-  const classes = taffy(members.classes);
-  const interfaces = taffy(members.interfaces);
-  const modules = taffy(members.modules);
-  const namespaces = taffy(members.namespaces);
-  const mixins = taffy(members.mixins);
-  const externals = taffy(members.externals);
-
   Object.keys(helper.longnameToUrl).forEach(function(longname) {
-    const myClasses = helper.find(classes, {longname: longname});
+    const myClasses = members.classes.filter(item => item.longname === longname);
     if (myClasses.length) {
       generate('Class: ' + myClasses[0].name, myClasses, helper.longnameToUrl[longname]);
     }
 
-    const myInterfaces = helper.find(interfaces, {longname: longname});
+    const myInterfaces = members.interfaces.filter(item => item.longname === longname);
     if (myInterfaces.length) {
       generate('Interface: ' + myInterfaces[0].name, myInterfaces, helper.longnameToUrl[longname]);
     }
 
-    const myModules = helper.find(modules, {longname: longname});
+    const myModules = members.modules.filter(item => item.longname === longname);
     if (myModules.length) {
       generate('Module: ' + myModules[0].name, myModules, helper.longnameToUrl[longname]);
     }
 
-    const myNamespaces = helper.find(namespaces, {longname: longname});
+    const myNamespaces = members.namespaces.filter(item => item.longname === longname);
     if (myNamespaces.length) {
       generate('Namespace: ' + myNamespaces[0].name, myNamespaces, helper.longnameToUrl[longname]);
     }
 
-    const myMixins = helper.find(mixins, {longname: longname});
+    const myMixins = members.mixins.filter(item => item.longname === longname);
     if (myMixins.length) {
       generate('Mixin: ' + myMixins[0].name, myMixins, helper.longnameToUrl[longname]);
     }
 
-    const myExternals = helper.find(externals, {longname: longname});
+    const myExternals = members.externals.filter(item => item.longname === longname);
     if (myExternals.length) {
       generate('External: ' + myExternals[0].name, myExternals, helper.longnameToUrl[longname]);
     }
