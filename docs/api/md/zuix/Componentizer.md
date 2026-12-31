@@ -375,24 +375,25 @@ Function called when the data model of the component is updated
  &dash; undefined
 
 <a name="ContextErrorCallback"></a>
-#### ContextErrorCallback(error, ctx)
+#### ContextErrorCallback(error, ctx, detail)
 
-Callback function triggered if an error occurs when loading a component.
+Callback for component errors, including synchronous scriptlet failures.
 
 ##### This
 - {<a href="../../zuix/ComponentContext">ComponentContext</a>}
 
 ##### Parameters
 
-|Name|Type|Description|
-|----|----|-----------|
-|`error`|*Object*||
-|`ctx`|*[ComponentContext](../../zuix/ComponentContext)*|The component context object (same as `this`).|
+|Name|Type|Argument|Description|
+|----|----|--------|-----------|
+|`error`|*Object*|  ||
+|`ctx`|*[ComponentContext](../../zuix/ComponentContext)*|  |The component context object (same as `this`).|
+|`detail`|*Object*|*optional*  |For scriptlets, the componentId, contextId, element, attribute, expression and original error.|
 
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 87](../../zuix/Zuix.js#L87)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 88](../../zuix/Zuix.js#L88)
 
 -->
 
@@ -413,7 +414,7 @@ Callback function triggered when a component is created, after all of its depend
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 96](../../zuix/Zuix.js#L96)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 98](../../zuix/Zuix.js#L98)
 
 -->
 
@@ -452,7 +453,7 @@ of the component's host element.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 59](../../zuix/Zuix.js#L59)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 60](../../zuix/Zuix.js#L60)
 
 -->
 
@@ -473,7 +474,7 @@ Callback function triggered when a component has been successfully loaded.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 105](../../zuix/Zuix.js#L105)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 107](../../zuix/Zuix.js#L107)
 
 -->
 
@@ -671,7 +672,7 @@ Callback in response to a `zuix.using` request.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 113](../../zuix/Zuix.js#L113)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 115](../../zuix/Zuix.js#L115)
 
 -->
 

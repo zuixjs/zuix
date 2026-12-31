@@ -81,7 +81,7 @@ Creates a ZxQuery wrapped element.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 810](../../helpers/ZxQuery.js#L810)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 918](../../helpers/ZxQuery.js#L918)
 
 -->
 
@@ -110,7 +110,7 @@ Adds a CSS transition effect to the component stylesheet.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 1218](../../helpers/ZxQuery.js#L1218)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 1326](../../helpers/ZxQuery.js#L1326)
 
 -->
 
@@ -136,7 +136,7 @@ Appends a new stylesheet, or replaces an existing one, to the document.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 1019](../../helpers/ZxQuery.js#L1019)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 1127](../../helpers/ZxQuery.js#L1127)
 
 -->
 
@@ -159,7 +159,7 @@ Checks if a class exists by searching for it in all document stylesheets.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 885](../../helpers/ZxQuery.js#L885)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 993](../../helpers/ZxQuery.js#L993)
 
 -->
 
@@ -188,7 +188,7 @@ If the callback returns *false*, the iteration loop will interrupt.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 826](../../helpers/ZxQuery.js#L826)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 934](../../helpers/ZxQuery.js#L934)
 
 -->
 
@@ -211,7 +211,7 @@ Selects document elements matching the given *DOM* query selector.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 814](../../helpers/ZxQuery.js#L814)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 922](../../helpers/ZxQuery.js#L922)
 
 -->
 
@@ -235,7 +235,7 @@ Gets the closest parent matching the given query selector
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 1097](../../helpers/ZxQuery.js#L1097)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 1205](../../helpers/ZxQuery.js#L1205)
 
 -->
 
@@ -258,7 +258,7 @@ Gets the position of an element.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 1115](../../helpers/ZxQuery.js#L1115)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 1223](../../helpers/ZxQuery.js#L1223)
 
 -->
 
@@ -281,7 +281,7 @@ Checks if an element has got the specified CSS class.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 864](../../helpers/ZxQuery.js#L864)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 972](../../helpers/ZxQuery.js#L972)
 
 -->
 
@@ -303,7 +303,7 @@ Plays transition effects or animations on a given element inside the component.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 1257](../../helpers/ZxQuery.js#L1257)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 1365](../../helpers/ZxQuery.js#L1365)
 
 -->
 
@@ -323,7 +323,7 @@ If the callback returns a value, then the variable will be replaced with the giv
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 1055](../../helpers/ZxQuery.js#L1055)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 1163](../../helpers/ZxQuery.js#L1163)
 
 -->
 
@@ -347,7 +347,7 @@ Wraps an `Element` inside a container specified by a given tag name.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 924](../../helpers/ZxQuery.js#L924)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 1032](../../helpers/ZxQuery.js#L1032)
 
 -->
 
@@ -570,24 +570,25 @@ Function called when the data model of the component is updated
  &dash; undefined
 
 <a name="ContextErrorCallback"></a>
-#### ContextErrorCallback(error, ctx)
+#### ContextErrorCallback(error, ctx, detail)
 
-Callback function triggered if an error occurs when loading a component.
+Callback for component errors, including synchronous scriptlet failures.
 
 ##### This
 - {<a href="../../zuix/ComponentContext">ComponentContext</a>}
 
 ##### Parameters
 
-|Name|Type|Description|
-|----|----|-----------|
-|`error`|*Object*||
-|`ctx`|*[ComponentContext](../../zuix/ComponentContext)*|The component context object (same as `this`).|
+|Name|Type|Argument|Description|
+|----|----|--------|-----------|
+|`error`|*Object*|  ||
+|`ctx`|*[ComponentContext](../../zuix/ComponentContext)*|  |The component context object (same as `this`).|
+|`detail`|*Object*|*optional*  |For scriptlets, the componentId, contextId, element, attribute, expression and original error.|
 
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 87](../../zuix/Zuix.js#L87)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 88](../../zuix/Zuix.js#L88)
 
 -->
 
@@ -608,7 +609,7 @@ Callback function triggered when a component is created, after all of its depend
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 96](../../zuix/Zuix.js#L96)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 98](../../zuix/Zuix.js#L98)
 
 -->
 
@@ -647,7 +648,7 @@ of the component's host element.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 59](../../zuix/Zuix.js#L59)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 60](../../zuix/Zuix.js#L60)
 
 -->
 
@@ -668,7 +669,7 @@ Callback function triggered when a component has been successfully loaded.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 105](../../zuix/Zuix.js#L105)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 107](../../zuix/Zuix.js#L107)
 
 -->
 
@@ -866,7 +867,7 @@ Callback in response to a `zuix.using` request.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 113](../../zuix/Zuix.js#L113)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 115](../../zuix/Zuix.js#L115)
 
 -->
 

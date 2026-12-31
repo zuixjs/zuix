@@ -120,7 +120,7 @@ Catches errors occurred in the specified component context.
 <!--
 
 *Source:*
-[helpers/Util.js](../../helpers/Util.js), [line 206](../../helpers/Util.js#L206)
+[helpers/Util.js](../../helpers/Util.js), [line 251](../../helpers/Util.js#L251)
 
 -->
 
@@ -213,7 +213,26 @@ Returns true only if object is null || undefined
 <a name="normalizeControllerCode"></a>
 #### &lt;_static_&gt; normalizeControllerCode(javascriptCode) &rarr; {string}
 
-Normalizes controller code (ES5/ES6+).
+Normalizes controller code (ES5/ES6+) to be wrapped in a function
+that returns the controller class, function, or object.
+
+This function is designed to be robust against common code formatting styles,
+such as leading comments and global variable declarations before the main export.
+
+ALGORITHM:
+1.  The code is "stripped" of all comments to create a clean version for analysis.
+2.  It finds the first top-level declaration keyword ('class', 'function', or 'zuix.controller')
+    that starts on a new line.
+3.  For 'class' or 'function', it extracts a unique "marker" signature from the keyword
+    up to the opening brace '{' (e.g., "class MyController extends Base").
+4.  It finds this unique marker in the original, unmodified code.
+5.  It inserts the 'return' keyword right before the marker in the original code,
+    preserving all leading content (comments, global consts, etc.).
+
+KNOWN LIMITATION:
+This parser will fail if the exact signature of the class/function declaration
+(e.g., "class MyController extends Base") is present inside a comment *before*
+the actual code declaration. This is considered a rare edge case.
 
 ##### Parameters
 
@@ -224,7 +243,7 @@ Normalizes controller code (ES5/ES6+).
 <!--
 
 *Source:*
-[helpers/Util.js](../../helpers/Util.js), [line 179](../../helpers/Util.js#L179)
+[helpers/Util.js](../../helpers/Util.js), [line 199](../../helpers/Util.js#L199)
 
 -->
 
@@ -471,24 +490,25 @@ Function called when the data model of the component is updated
  &dash; undefined
 
 <a name="ContextErrorCallback"></a>
-#### ContextErrorCallback(error, ctx)
+#### ContextErrorCallback(error, ctx, detail)
 
-Callback function triggered if an error occurs when loading a component.
+Callback for component errors, including synchronous scriptlet failures.
 
 ##### This
 - {<a href="../../zuix/ComponentContext">ComponentContext</a>}
 
 ##### Parameters
 
-|Name|Type|Description|
-|----|----|-----------|
-|`error`|*Object*||
-|`ctx`|*[ComponentContext](../../zuix/ComponentContext)*|The component context object (same as `this`).|
+|Name|Type|Argument|Description|
+|----|----|--------|-----------|
+|`error`|*Object*|  ||
+|`ctx`|*[ComponentContext](../../zuix/ComponentContext)*|  |The component context object (same as `this`).|
+|`detail`|*Object*|*optional*  |For scriptlets, the componentId, contextId, element, attribute, expression and original error.|
 
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 87](../../zuix/Zuix.js#L87)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 88](../../zuix/Zuix.js#L88)
 
 -->
 
@@ -509,7 +529,7 @@ Callback function triggered when a component is created, after all of its depend
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 96](../../zuix/Zuix.js#L96)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 98](../../zuix/Zuix.js#L98)
 
 -->
 
@@ -548,7 +568,7 @@ of the component's host element.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 59](../../zuix/Zuix.js#L59)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 60](../../zuix/Zuix.js#L60)
 
 -->
 
@@ -569,7 +589,7 @@ Callback function triggered when a component has been successfully loaded.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 105](../../zuix/Zuix.js#L105)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 107](../../zuix/Zuix.js#L107)
 
 -->
 
@@ -767,7 +787,7 @@ Callback in response to a `zuix.using` request.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 113](../../zuix/Zuix.js#L113)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 115](../../zuix/Zuix.js#L115)
 
 -->
 

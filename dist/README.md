@@ -18,7 +18,7 @@
 
 ---
 
-## [zuix.js v1.2.5](https://zuixjs.github.io/zuixjs.org)
+## [zuix.js v1.2.10](https://zuixjs.github.io/zuixjs.org)
 
 **zUIx.js** is a component-based JavaScript framework for building modern web user interfaces. It's designed to be lightweight, fast, and easy to learn, allowing you to create reusable components with clean HTML, CSS, and JavaScript.
 
@@ -80,7 +80,39 @@ const myComponent = zuix.load('path/to/my-component', {
 });
 ```
 
+## Conditional visibility
+
+Use `@show-if="victory()"` to show an element while the expression is truthy.
+Use `@hide-if="playing()"` for the inverse. Both change CSS visibility and
+preserve layout space. Use only one visibility directive per element.
+Use `@if` with `@then` or `@else` to run conditional actions.
+
+## Visibility events
+
+Subscribe on the component view to start and pause work as it enters and leaves the viewport.
+Static views can use these events without adding a script block or an active attribute.
+
+```js
+class Animation extends ControllerInstance {
+  onCreate() {
+    this.view().on('refresh:active', () => this.play());
+    this.view().on('refresh:inactive', () => this.pause());
+  }
+
+  play() { /* Start or resume animation here. */ }
+  pause() { /* Stop the animation here. */ }
+  onDispose() { this.pause(); }
+}
+```
+
+The first visibility notification is asynchronous. A static view must have a nonzero
+size before it can become active. Give scenes with absolutely positioned layers an
+intrinsic size, for example with CSS aspect-ratio. A hidden tab suspends static views.
+Components with active handlers keep their existing refresh cycle.
+
 ## Contributing
 
 We welcome contributions! Please see the [CONTRIBUTING.md](https://github.com/zuixjs/zuix/blob/master/CONTRIBUTING.md#contributing) document
 for guidelines on how to submit bug reports, feature requests, and pull requests.
+
+[Development roadmap](ROADMAP.md)

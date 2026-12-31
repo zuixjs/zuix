@@ -86,7 +86,7 @@ root *document* element.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 226](../../helpers/ZxQuery.js#L226)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 297](../../helpers/ZxQuery.js#L297)
 
 -->
 
@@ -111,7 +111,7 @@ Adds the given CSS class to the class list of all elements in the ZxQuery object
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 564](../../helpers/ZxQuery.js#L564)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 635](../../helpers/ZxQuery.js#L635)
 
 -->
 
@@ -134,7 +134,7 @@ Appends the given element or HTML string to the first element in the ZxQuery obj
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 643](../../helpers/ZxQuery.js#L643)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 751](../../helpers/ZxQuery.js#L751)
 
 -->
 
@@ -151,7 +151,7 @@ Re-attaches to its parent the first element in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 705](../../helpers/ZxQuery.js#L705)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 813](../../helpers/ZxQuery.js#L813)
 
 -->
 
@@ -175,7 +175,7 @@ or sets one or more attributes for all elements in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 405](../../helpers/ZxQuery.js#L405)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 476](../../helpers/ZxQuery.js#L476)
 
 -->
 
@@ -199,7 +199,7 @@ or sets the `checked` attribute value for all elements in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 615](../../helpers/ZxQuery.js#L615)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 723](../../helpers/ZxQuery.js#L723)
 
 -->
 
@@ -222,7 +222,7 @@ This only applies to the first element in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 284](../../helpers/ZxQuery.js#L284)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 355](../../helpers/ZxQuery.js#L355)
 
 -->
 
@@ -247,7 +247,7 @@ or sets one or more CSS property for all elements in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 545](../../helpers/ZxQuery.js#L545)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 616](../../helpers/ZxQuery.js#L616)
 
 -->
 
@@ -264,7 +264,7 @@ Detaches from its parent the first element in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 688](../../helpers/ZxQuery.js#L688)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 796](../../helpers/ZxQuery.js#L796)
 
 -->
 
@@ -287,7 +287,7 @@ or sets the `display` property value for all elements in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 726](../../helpers/ZxQuery.js#L726)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 834](../../helpers/ZxQuery.js#L834)
 
 -->
 
@@ -318,7 +318,7 @@ function or return `true` to continue to the next iteration.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 393](../../helpers/ZxQuery.js#L393)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 464](../../helpers/ZxQuery.js#L464)
 
 -->
 
@@ -342,7 +342,7 @@ located at the given position in the current ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 319](../../helpers/ZxQuery.js#L319)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 390](../../helpers/ZxQuery.js#L390)
 
 -->
 
@@ -366,7 +366,7 @@ This only applies to the first element in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 375](../../helpers/ZxQuery.js#L375)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 446](../../helpers/ZxQuery.js#L446)
 
 -->
 
@@ -390,7 +390,7 @@ If no index is provided, the default element will be returned.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 308](../../helpers/ZxQuery.js#L308)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 379](../../helpers/ZxQuery.js#L379)
 
 -->
 
@@ -413,7 +413,7 @@ Returns *true* if the first element in the ZxQuery object contains the given CSS
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 577](../../helpers/ZxQuery.js#L577)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 648](../../helpers/ZxQuery.js#L648)
 
 -->
 
@@ -430,7 +430,7 @@ Sets the CSS `display` property to 'none'.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 765](../../helpers/ZxQuery.js#L765)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 873](../../helpers/ZxQuery.js#L873)
 
 -->
 
@@ -454,7 +454,7 @@ or sets the HTML string for all elements in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 601](../../helpers/ZxQuery.js#L601)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 688](../../helpers/ZxQuery.js#L688)
 
 -->
 
@@ -478,7 +478,7 @@ ZxQuery object selection.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 358](../../helpers/ZxQuery.js#L358)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 429](../../helpers/ZxQuery.js#L429)
 
 -->
 
@@ -502,7 +502,7 @@ to the first element in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 659](../../helpers/ZxQuery.js#L659)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 767](../../helpers/ZxQuery.js#L767)
 
 -->
 
@@ -519,7 +519,7 @@ Returns *true* if the first element markup code is empty.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 525](../../helpers/ZxQuery.js#L525)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 596](../../helpers/ZxQuery.js#L596)
 
 -->
 
@@ -536,7 +536,7 @@ Returns true if a transition or animation is running.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 794](../../helpers/ZxQuery.js#L794)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 902](../../helpers/ZxQuery.js#L902)
 
 -->
 
@@ -552,7 +552,7 @@ Gets the number of elements in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 261](../../helpers/ZxQuery.js#L261)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 332](../../helpers/ZxQuery.js#L332)
 
 -->
 
@@ -570,7 +570,7 @@ This only applies to the first element in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 347](../../helpers/ZxQuery.js#L347)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 418](../../helpers/ZxQuery.js#L418)
 
 -->
 
@@ -594,7 +594,7 @@ Stops listening for the given event.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 498](../../helpers/ZxQuery.js#L498)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 569](../../helpers/ZxQuery.js#L569)
 
 -->
 
@@ -618,7 +618,7 @@ Listens to the given event for all elements in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 473](../../helpers/ZxQuery.js#L473)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 544](../../helpers/ZxQuery.js#L544)
 
 -->
 
@@ -642,7 +642,7 @@ Listens once to the given event for all elements in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 443](../../helpers/ZxQuery.js#L443)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 514](../../helpers/ZxQuery.js#L514)
 
 -->
 
@@ -666,7 +666,7 @@ This only applies to the first element in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 271](../../helpers/ZxQuery.js#L271)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 342](../../helpers/ZxQuery.js#L342)
 
 -->
 
@@ -690,7 +690,7 @@ the callback function can be used to wait for the end of any currently running a
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 786](../../helpers/ZxQuery.js#L786)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 894](../../helpers/ZxQuery.js#L894)
 
 -->
 
@@ -713,7 +713,7 @@ the callback function can be used to wait for the end of any currently running a
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 775](../../helpers/ZxQuery.js#L775)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 883](../../helpers/ZxQuery.js#L883)
 
 -->
 
@@ -729,7 +729,7 @@ Gets coordinates and visibility status of the first element.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 533](../../helpers/ZxQuery.js#L533)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 604](../../helpers/ZxQuery.js#L604)
 
 -->
 
@@ -751,7 +751,7 @@ Prepends the given element or HTML string to the first element in the ZxQuery ob
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 675](../../helpers/ZxQuery.js#L675)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 783](../../helpers/ZxQuery.js#L783)
 
 -->
 
@@ -769,7 +769,7 @@ This only applies to the first element in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 338](../../helpers/ZxQuery.js#L338)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 409](../../helpers/ZxQuery.js#L409)
 
 -->
 
@@ -792,7 +792,7 @@ Removes the given CSS class from all elements in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 586](../../helpers/ZxQuery.js#L586)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 673](../../helpers/ZxQuery.js#L673)
 
 -->
 
@@ -809,7 +809,7 @@ De-registers all event handlers of all elements in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 516](../../helpers/ZxQuery.js#L516)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 587](../../helpers/ZxQuery.js#L587)
 
 -->
 
@@ -826,7 +826,7 @@ Reverses order of the elements in the current set.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 296](../../helpers/ZxQuery.js#L296)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 367](../../helpers/ZxQuery.js#L367)
 
 -->
 
@@ -849,7 +849,7 @@ Sets the CSS `display` property to '' if no argument value is provided, otherwis
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 757](../../helpers/ZxQuery.js#L757)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 865](../../helpers/ZxQuery.js#L865)
 
 -->
 
@@ -857,6 +857,54 @@ Sets the CSS `display` property to '' if no argument value is provided, otherwis
 
 *[ZxQuery](../../helpers/ZxQuery)*
  &dash; The *ZxQuery* object itself.
+
+<a name="text"></a>
+#### text(value) &rarr; {[ZxQuery](../../helpers/ZxQuery)|string|undefined}
+
+Reads the first element's text, or sets literal text on every selected element.
+Null and undefined read the current value. Use an empty string to clear it.
+An empty selection returns undefined on read and supports chained writes.
+
+##### Parameters
+
+|Name|Type|Argument|Description|
+|----|----|--------|-----------|
+|`value`|*string* \| *number* \| *boolean* \| *null* \| *undefined*|*optional*  |Plain text to display.|
+
+<!--
+
+*Source:*
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 703](../../helpers/ZxQuery.js#L703)
+
+-->
+
+##### Returns
+
+*[ZxQuery](../../helpers/ZxQuery)* \| *string* \| *undefined*
+
+<a name="toggleClass"></a>
+#### toggleClass(className, force) &rarr; {[ZxQuery](../../helpers/ZxQuery)}
+
+Toggles each distinct class on every selected element.
+
+##### Parameters
+
+|Name|Type|Argument|Description|
+|----|----|--------|-----------|
+|`className`|*string*|  |Class names separated by whitespace, commas or pipes.|
+|`force`|*boolean*|*optional*  |True adds, false removes. Omit to invert each state.|
+
+<!--
+
+*Source:*
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 657](../../helpers/ZxQuery.js#L657)
+
+-->
+
+##### Returns
+
+*[ZxQuery](../../helpers/ZxQuery)*
+ &dash; The current selection.
 
 <a name="trigger"></a>
 #### trigger(eventPath, eventData) &rarr; {[ZxQuery](../../helpers/ZxQuery)}
@@ -873,7 +921,7 @@ Triggers the given event for all elements in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 429](../../helpers/ZxQuery.js#L429)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 500](../../helpers/ZxQuery.js#L500)
 
 -->
 
@@ -897,7 +945,7 @@ or sets the `value` attribute value for all elements in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 630](../../helpers/ZxQuery.js#L630)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 738](../../helpers/ZxQuery.js#L738)
 
 -->
 
@@ -920,7 +968,7 @@ or sets the `visibility` property value for all elements in the ZxQuery object.
 <!--
 
 *Source:*
-[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 742](../../helpers/ZxQuery.js#L742)
+[helpers/ZxQuery.js](../../helpers/ZxQuery.js), [line 850](../../helpers/ZxQuery.js#L850)
 
 -->
 
@@ -1143,24 +1191,25 @@ Function called when the data model of the component is updated
  &dash; undefined
 
 <a name="ContextErrorCallback"></a>
-#### ContextErrorCallback(error, ctx)
+#### ContextErrorCallback(error, ctx, detail)
 
-Callback function triggered if an error occurs when loading a component.
+Callback for component errors, including synchronous scriptlet failures.
 
 ##### This
 - {<a href="../../zuix/ComponentContext">ComponentContext</a>}
 
 ##### Parameters
 
-|Name|Type|Description|
-|----|----|-----------|
-|`error`|*Object*||
-|`ctx`|*[ComponentContext](../../zuix/ComponentContext)*|The component context object (same as `this`).|
+|Name|Type|Argument|Description|
+|----|----|--------|-----------|
+|`error`|*Object*|  ||
+|`ctx`|*[ComponentContext](../../zuix/ComponentContext)*|  |The component context object (same as `this`).|
+|`detail`|*Object*|*optional*  |For scriptlets, the componentId, contextId, element, attribute, expression and original error.|
 
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 87](../../zuix/Zuix.js#L87)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 88](../../zuix/Zuix.js#L88)
 
 -->
 
@@ -1181,7 +1230,7 @@ Callback function triggered when a component is created, after all of its depend
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 96](../../zuix/Zuix.js#L96)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 98](../../zuix/Zuix.js#L98)
 
 -->
 
@@ -1220,7 +1269,7 @@ of the component's host element.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 59](../../zuix/Zuix.js#L59)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 60](../../zuix/Zuix.js#L60)
 
 -->
 
@@ -1241,7 +1290,7 @@ Callback function triggered when a component has been successfully loaded.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 105](../../zuix/Zuix.js#L105)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 107](../../zuix/Zuix.js#L107)
 
 -->
 
@@ -1439,7 +1488,7 @@ Callback in response to a `zuix.using` request.
 <!--
 
 *Source:*
-[zuix/Zuix.js](../../zuix/Zuix.js), [line 113](../../zuix/Zuix.js#L113)
+[zuix/Zuix.js](../../zuix/Zuix.js), [line 115](../../zuix/Zuix.js#L115)
 
 -->
 
