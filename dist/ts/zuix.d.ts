@@ -77,14 +77,22 @@ export interface ContextOptions {
 }
 
 /**
- * @description Callback function triggered if an error occurs when loading a component.
+ * @description Callback for component errors, including synchronous scriptlet failures.
  */
 export interface ContextErrorCallback {
     /**
      * @param error The error object.
      * @param ctx The component context object (same as `this`).
+     * @param detail Diagnostic information for scriptlet failures.
      */
-    (error: any, ctx: ComponentContext): void;
+    (error: any, ctx: ComponentContext, detail?: {
+        componentId: string;
+        contextId: string;
+        element: Element;
+        attribute?: string;
+        expression: string;
+        error: unknown;
+    }): void;
 }
 
 /**
@@ -160,7 +168,7 @@ export interface Zuix {
      * @param type The component type ('view' or 'ctrl').
      * @param options The component options.
      */
-    loadComponent(elements: Element | ZxQuery, componentId: string, type?: 'view' | 'ctrl', options?: ContextOptions);
+    loadComponent(elements: Element | ZxQuery, componentId: string, type?: 'view' | 'ctrl', options?: ContextOptions): Zuix;
     /**
      * Triggers the event specified by `eventPath`.
      * @param context The context object (this) passed to handler functions listening for this event.
@@ -267,9 +275,10 @@ export interface Zuix {
      * @param $el Target ZxQuery-wrapped element.
      * @param $view Component's view (ZxQuery).
      * @param data Custom data.
+     * @param attribute Originating attribute for error reporting.
      * @return The result of the script execution.
      */
-    runScriptlet(scriptCode: string, $el: ZxQuery, $view: ZxQuery, data?: any): any;    
+    runScriptlet(scriptCode: string, $el: ZxQuery, $view: ZxQuery, data?: any, attribute?: string): any;
 }
 
 /**
@@ -796,6 +805,8 @@ export interface ZxQuery {
      * @returns The ZxQuery object itself for chaining.
      */
     removeClass(className: String): ZxQuery;
+    /** Toggle classes on each match. Pass true to add or false to remove. */
+    toggleClass(className: string, force?: boolean): ZxQuery;
     /**
      * Moves to the previous sibling in the DOM.
      * @returns A new ZxQuery object containing the previous sibling element.
@@ -812,6 +823,11 @@ export interface ZxQuery {
      * @returns The ZxQuery object itself or the HTML string.
      */
     html(htmlText?: String): ZxQuery | String;
+    /** Read the first match's literal text. Empty selections return undefined. */
+    text(value?: null | undefined): string | undefined;
+    /** Write literal text to all matches. Use an empty string to clear. */
+    text(value: {}): ZxQuery;
+    text(value: unknown): ZxQuery | string | undefined;
     /**
      * Gets the `checked` attribute of the first element, or sets the `checked` attribute value for all elements.
      * @param check Value to assign to the 'checked' attribute.
@@ -880,12 +896,12 @@ export interface ZxQuery {
      * Plays the animation effect specified by the given animation class list.
      * @param options A list of classes (string array), a string with whitespace-separated class names, or a PlayFxConfig object.
      */
-    playAnimation(options: string[] | string | PlayFxConfig);
+    playAnimation(options: string[] | string | PlayFxConfig): ZxQuery;
     /**
      * Plays the transition effect specified by the given transition class list.
      * @param options A list of classes (string array), a string with whitespace-separated class names, or a PlayFxConfig object.
      */
-    playTransition(options: string[] | string | PlayFxConfig);
+    playTransition(options: string[] | string | PlayFxConfig): ZxQuery;
 }
 
 /**

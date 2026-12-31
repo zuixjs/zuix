@@ -1,6 +1,12 @@
 # Changelog
 
-## 1.2.10 (unreleased)
+## 1.2.11 (unreleased)
+
+- Update the TypeScript declarations in zuix-dist for ZxQuery.text(), ZxQuery.toggleClass(), the optional scriptlet error details and the optional attribute argument to runScriptlet().
+- Declare the chainable return types of loadComponent(), playAnimation() and playTransition() for strict TypeScript projects.
+- Remove the Markdown template's dependency on taffydb and normalize generated documentation paths on Windows.
+
+## 1.2.10
 
 - Add chainable `.toggleClass(names[, force])` on ZxQuery selections. `button.toggleClass('active', isOn)` sets the state on every match. Omitting the flag inverts each class independently.
 - Report synchronous scriptlet failures through `error(error, context, detail)`. The optional third argument contains `componentId`, `contextId`, `element`, `attribute`, `expression` and the original `error`. Direct calls can omit the attribute. Repeated failures on the same element and attribute are suppressed until the expression or error changes or execution succeeds. Inline event handlers still rethrow after reporting.
