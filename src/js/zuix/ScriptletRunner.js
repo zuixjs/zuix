@@ -16,7 +16,7 @@ module.exports = function scriptletRunner(context, evaluate) {
     let message;
     try {
       message = String(error);
-    } catch {
+    } catch (ignored) { // eslint-disable-line no-unused-vars -- ES6 requires a catch binding.
       message = error;
     }
     if (previous && previous.expression === expression && previous.message === message) return;
